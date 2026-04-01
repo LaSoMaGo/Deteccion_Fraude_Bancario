@@ -1,0 +1,96 @@
+--------------------------------------------------------------------------------------------
+DESCRIPCION BASE DE DATOS
+--------------------------------------------------------------------------------------------
+
+Cada instancia en el conjunto de conjuntos de datos representa una cuenta bancaria sintética 
+diseñada con características solicitud de apertura de tarjetas de crédito en formato tabular. 
+Estos fueron generados usando un CTGAN entrenado en un conjunto de datos anónimos del mundo 
+real para el fraude de apertura de cuentas bancarias. No hay datos confidenciales en este 
+conjunto de datos. No hay diferentes tipos de instancias.
+
+
+
+La base de datos está compuesta por 1M de instancias, donde cada instancia es una aplicación 
+de cuenta bancaria diseñada con características sintéticas con los siguientes campos:
+
+• Income (numérica): Renta anual del solicitante (en forma decil). Rangos entre [0,1, 0,9].
+• name_email_similarity (numérico): Métrica de similitud entre el correo electrónico y nombre 
+del solicitante. Los valores más altos representan una mayor similitud. Rangos entre [0, 1].
+
+• prev_address_months_count (numérico): Número de meses en registros anteriores dirección  del 
+solicitante, es decir, la residencia anterior del solicitante, si corresponde. Rangos
+entre [−1, 380] meses (-1 es un valor faltante).
+
+• current_address_months_count (numérico): Meses en la dirección actualmente registrada de
+el aplicante. Varía entre [−1, 429] meses (-1 es un valor faltante).
+
+• edad_cliente (numérico): edad del solicitante en años, redondeada a la década. Rangos
+entre [10, 90] años.
+
+• days_since_request (numérico): Número de días transcurridos desde que se realizó la solicitud. 
+Rangos entre [0, 79] días.
+
+• added_balcon_amount (numérico): Monto inicial transferido para la aplicación. Varía entre [−16, 114].
+ 
+• tipo_pago (categórico): tipo de plan de pago del crédito. 5 posibles (anonimizados) valores.
+
+• zip_count_4w (numérico): Número de solicitudes dentro del mismo código postal en las últimas 4 semanas.
+Varía entre [1, 6830].
+
+• speed_6h (numérico): Velocidad de las aplicaciones totales realizadas en las últimas 6 horas, 
+es decir, promedio número de aplicaciones por hora en las últimas 6 horas. Varía entre [−175, 16818].
+
+• speed_24h (numérico): Velocidad de las aplicaciones totales realizadas en las últimas 24 horas, 
+es decir, promedio número de aplicaciones por hora en las últimas 24 horas. Rangos entre [1297, 9586].
+
+• speed_4w (numérico): Velocidad del total de aplicaciones realizadas en las últimas 4 semanas, 
+es decir, promedio número de aplicaciones por hora en las últimas 4 semanas. Varía entre [2825, 7020].
+
+• bank_branch_count_8w (numérico): Número de solicitudes totales en la sucursal del banco en las 
+últimas 8 semanas. Varía entre [0, 2404].
+
+• date_of_birth_distinct_emails_4w (numérico): Número de correos electrónicos con misma 
+fecha de creación en las últimas 4 semanas. Rangos entre [0, 39].
+
+• Employment_status (categórico): Situación laboral del solicitante. 7 posibles (anonimizados) valores.
+
+• credit_risk_score (numérico): Puntuación interna del riesgo de la aplicación. Rangos entre [−191, 389].
+
+• email_is_free (binario): Dominio del correo electrónico de la aplicación (ya sea gratuito o de pago).
+
+• Housing_status (categórico): Estado residencial actual del solicitante. 7 posibles (anonimizados) 
+valores.
+
+• phone_home_valid (binario): Validez del teléfono de casa facilitado.
+
+• phone_mobile_valid (binario): Validez del teléfono móvil proporcionado.
+
+• bank_months_count (numérico): la antigüedad de la cuenta anterior (si se tiene) en meses.
+Varía entre [−1, 32] meses (-1 es un valor faltante).
+
+• has_other_cards (binario): si el solicitante tiene otras tarjetas del mismo banco
+
+•posed_credit_limit (numérico): límite de crédito propuesto por el solicitante. Rangos entre
+[200, 2000].
+
+• solicitud_extranjera (binario): si el país de origen de la solicitud es diferente al país del banco.
+
+• fuente (categórica): fuente en línea de la aplicación. Navegador (INTERNET) o aplicación (TELEAPP).
+
+• session_length_in_minutes (numérico): Duración de la sesión del usuario en el sitio web bancario en
+minutos. Varía entre [−1, 107] minutos.
+
+• device_os (categórico): Sistema operativo del dispositivo que realizó la solicitud. Valores posibles
+son: Windows, macOS, Linux, X11 u otros.
+
+• keep_alive_session (binario): Opción de usuario al cerrar la sesión.
+
+• device_distinct_emails (numérico): número de correos electrónicos distintos en el sitio web bancario de
+el dispositivo usado en las últimas 8 semanas. Varía entre [−1, 2].
+
+• device_fraud_count (numérico): Número de aplicaciones fraudulentas con dispositivo usado.
+Rangos entre [0, 1].
+
+• mes (numérico): Mes en que se realizó la solicitud. Rangos entre [0, 7].
+
+•fraude_bool (binario): Si la solicitud es fraudulenta o no
